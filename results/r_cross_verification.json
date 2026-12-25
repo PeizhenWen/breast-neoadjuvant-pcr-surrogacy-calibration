@@ -1,0 +1,98 @@
+{
+  "schema_version": "final_audited_k55_48fam",
+  "r_version": "R version 4.5.3 (2026-03-11)",
+  "k_contrasts": 55,
+  "n_families": 48,
+  "n_eff_total": 23810,
+  "overall_pcr_efs_ivw": {
+    "k": 55,
+    "intercept": -0.09,
+    "slope": -0.3318,
+    "r2": 0.348,
+    "tau2": 0.0186
+  },
+  "overall_pcr_efs_ss": {
+    "k": 55,
+    "intercept": -0.0663,
+    "slope": -0.3913,
+    "r2": 0.3356,
+    "tau2": 0
+  },
+  "overall_pcr_efs_biv": {
+    "k": 55,
+    "r2_trial_reml": 0.7637,
+    "slope_reml": -0.6112
+  },
+  "strict18_pcr_efs_ivw": {
+    "k": 18,
+    "intercept": -0.0785,
+    "slope": -0.4811,
+    "r2": 0.594,
+    "tau2": 0.0024
+  },
+  "overall_pcr_os_ivw": {
+    "k": 38,
+    "intercept": -0.1105,
+    "slope": -0.3004,
+    "r2": 0.2074,
+    "tau2": 0.0238
+  },
+  "overall_efs_os_ivw": {
+    "k": 38,
+    "intercept": -0.0204,
+    "slope": 0.9263,
+    "r2": 0.6543,
+    "tau2": 0
+  },
+  "overall_efs_os_biv": {
+    "k": 38,
+    "r2_trial_reml": 1,
+    "slope_reml": 1.0421
+  },
+  "purified_subtypes_ivw": {
+    "HER2+": {
+      "k": 23,
+      "intercept": 0.0388,
+      "slope": -0.5397,
+      "r2": 0.5308,
+      "tau2": 0
+    },
+    "TNBC": {
+      "k": 11,
+      "intercept": -0.0635,
+      "slope": -0.4148,
+      "r2": 0.2412,
+      "tau2": 0.0276
+    },
+    "HER2-_Mixed": {
+      "k": 8,
+      "intercept": -0.005,
+      "slope": -0.1725,
+      "r2": 0.2091,
+      "tau2": 0.0649
+    },
+    "AllComer_Mixed": {
+      "k": 11,
+      "intercept": -0.1261,
+      "slope": -0.4735,
+      "r2": 0.3768,
+      "tau2": 0.0167
+    }
+  },
+  "poisson_pcr_ambig_industry_aRR": 0.6404,
+  "poisson_pcr_ambig_industry_p": 0.0001,
+  "poisson_nores_industry_aRR": 0.3865,
+  "poisson_nores_industry_p": 5.6414e-06,
+  "abs_deltas_vs_python": {
+    "v32_p55_ivw_r2_diff": 0,
+    "v32_p55_ivw_slope_diff": 0,
+    "v32_p55_ss_r2_diff": 0,
+    "v32_s18_ivw_r2_diff": 0,
+    "v32_p55_biv_r2_diff": 0,
+    "v32_efs_os_biv_r2_diff": 1.3724e-09,
+    "pois_amb_ind_aRR_diff": 4.6873e-07,
+    "pois_nores_ind_aRR_diff": 1.4217e-07
+  },
+  "max_abs_delta": 0,
+  "cross_verify_pass": true
+}

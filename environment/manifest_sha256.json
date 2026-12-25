@@ -1,0 +1,162 @@
+{
+  "total_files": 31,
+  "code_files": 9,
+  "results_files": 22,
+  "files": [
+    {
+      "path": "code/01_download_full_data.py",
+      "bytes": 22770,
+      "sha256": "4506bd1fecae896bd211cc6abc0aae8ebb796f80399c9e74cd470082cf181cef"
+    },
+    {
+      "path": "code/01b_download_supplemental_rcts.py",
+      "bytes": 8971,
+      "sha256": "a974bc128c1812890308b40f87cbb3625b183c92469ee1f228f4f28baa7a9bcd"
+    },
+    {
+      "path": "code/01c_download_more_rcts.py",
+      "bytes": 6052,
+      "sha256": "f5708ee5614fff26cebf0f73be67d4b791ceec8d877486bebeee39b20ed9d9a5"
+    },
+    {
+      "path": "code/02_analyze_b17.py",
+      "bytes": 105101,
+      "sha256": "15ed412aede52f67550e1919e43faf46c21719a0b1b7bffa49283790c513062e"
+    },
+    {
+      "path": "code/02b_r_cross_verify.R",
+      "bytes": 7980,
+      "sha256": "09bd128e344e20aed5598fbe3d0a7673955f12c2625582ba3b59d41d37986201"
+    },
+    {
+      "path": "code/02c_digitize_ici_km.py",
+      "bytes": 15464,
+      "sha256": "fa5c4233b7777fccee278908dcf17a9e4cc2ed10fb7519ab4097eb91d3c252e6"
+    },
+    {
+      "path": "code/02d_v32_a38_rmamv_and_rmst.R",
+      "bytes": 38744,
+      "sha256": "99798a289a566c0a7cb2e3b1a24cb4d181700c56b4da78d0e1ac615178e2d6eb"
+    },
+    {
+      "path": "code/02e_v32_a38_supp_and_ledger.py",
+      "bytes": 11075,
+      "sha256": "364778470625ad28ba46fc40918e944058fd9bfdcbcf48e65b4738388b14bfad"
+    },
+    {
+      "path": "code/04_make_figures.py",
+      "bytes": 34881,
+      "sha256": "e7d9220e9b46de729f8218e9125d2341f4963f7c016a28753db84d29068407dd"
+    },
+    {
+      "path": "results/a38_v32_rmamv_rmst_results.json",
+      "bytes": 39634,
+      "sha256": "5b6d9e7e1e86078cd9086482de7693068121ced0f7f4ad019b9c3ca51c4097aa"
+    },
+    {
+      "path": "results/ctgov_449_census_enriched.csv",
+      "bytes": 89411,
+      "sha256": "5e5f29c32a5c4dedd36639e8b12e226de2d9ca316e402cb903ac03193b62060f"
+    },
+    {
+      "path": "results/ctgov_poisson_dataset.csv",
+      "bytes": 14494,
+      "sha256": "55244958e50c905b3b9a3f0d8db7aa0be6228be1543f8af85940968cc0d7dd86"
+    },
+    {
+      "path": "results/fda_ema_neoadjuvant_only_v32.csv",
+      "bytes": 1705,
+      "sha256": "39b8d91af992edaacf02c1b4862768e799cb1231c31e3ef2bed2865d86159b1a"
+    },
+    {
+      "path": "results/fda_ema_regulatory_triangulation.csv",
+      "bytes": 2402,
+      "sha256": "2a276132c3b7ff62a870d25c9e1c3efd0068935709645dccc0bdd466a2c30194"
+    },
+    {
+      "path": "results/ici_km_digitized/IMpassion031_EFS_atezo_coords.csv",
+      "bytes": 1427,
+      "sha256": "57d9e179913e50a2c909557c603cf3ccdb777861707bf89d7d876b9357728027"
+    },
+    {
+      "path": "results/ici_km_digitized/IMpassion031_EFS_nrisk.csv",
+      "bytes": 240,
+      "sha256": "3bbec739fedfa9b1e6f8aaa151a1c614dbf4e78d025be11034d967d56044cb09"
+    },
+    {
+      "path": "results/ici_km_digitized/IMpassion031_EFS_placebo_coords.csv",
+      "bytes": 1432,
+      "sha256": "cde9ed9e2d96c57986265ad71edac6cdd6349cf8ce2f88e020d3845617cce4e6"
+    },
+    {
+      "path": "results/ici_km_digitized/IMpassion031_guyot_ipd.csv",
+      "bytes": 3144,
+      "sha256": "4d2fe6bdcc1f307662e437e42bc204c25d2219e39c8e627b83b115b5aceb166c"
+    },
+    {
+      "path": "results/ici_km_digitized/KEYNOTE-522_guyot_ipd.csv",
+      "bytes": 11219,
+      "sha256": "75c187ccefcae1805b7fe6f63eba4e53a5271210f7a5b1d08b2c5cf308731d41"
+    },
+    {
+      "path": "results/ici_km_digitized/KEYNOTE522_EFS_nrisk.csv",
+      "bytes": 215,
+      "sha256": "9d23458ee240609b0926b24d996bd5e39ed6d72fc81d221e62ffea5f4cbfaa28"
+    },
+    {
+      "path": "results/ici_km_digitized/KEYNOTE522_EFS_pembro_coords.csv",
+      "bytes": 1130,
+      "sha256": "3329be41d6288fe2f5020422c552a443eb988b84520e82fb77c9fcd0a86288a1"
+    },
+    {
+      "path": "results/ici_km_digitized/KEYNOTE522_EFS_placebo_coords.csv",
+      "bytes": 1102,
+      "sha256": "848440171d773ed104aaaf94bd4b129cdafb618102d8d2e1f477487aa9f5217b"
+    },
+    {
+      "path": "results/ici_km_digitized/digitization_calibration.json",
+      "bytes": 199,
+      "sha256": "ff325fd93a896cdb2ea5e7d7d56acec01e35a65411ef92e1efb65adb562c9005"
+    },
+    {
+      "path": "results/loto_family_v32_predictions.csv",
+      "bytes": 8886,
+      "sha256": "21b9abbbba0e3015b9ab7e8c0a33d25773e9e7b35ccfbb0b793262ad44e5b6a0"
+    },
+    {
+      "path": "results/loto_pcr_efs_predictions.csv",
+      "bytes": 2798,
+      "sha256": "78dabf905efbda95c70d039adb4cb6e356b0dad09289bee4977da96237461107"
+    },
+    {
+      "path": "results/master_results.json",
+      "bytes": 17467,
+      "sha256": "6954ffb98ea0b211d08370f0978cf0769acb5d235d1d5ee9a1811ceb79d02dde"
+    },
+    {
+      "path": "results/master_surrogacy_ledger.csv",
+      "bytes": 27821,
+      "sha256": "f4ca11abcdf052acc3d09fbde47af8262c3d720e3578954aa614510e18da3922"
+    },
+    {
+      "path": "results/master_surrogacy_ledger_v32.csv",
+      "bytes": 30893,
+      "sha256": "0d55c58bf597ec190526cae93b64900214d618669b76e7d9040822c2f70d3347"
+    },
+    {
+      "path": "results/multiverse_24_specs.csv",
+      "bytes": 3313,
+      "sha256": "20c9cf90e50c182fe1387a079933b574996623490104078140320de8ffd8e0c3"
+    },
+    {
+      "path": "results/multiverse_24_specs_v32.csv",
+      "bytes": 3401,
+      "sha256": "ec067db69a8346ca5aad4a0528110aacc6910949c40ad0b7b5c09f96401e42a7"
+    },
+    {
+      "path": "results/r_cross_verification.json",
+      "bytes": 2076,
+      "sha256": "97fcc8ce0766f9b88bb98177710e989649b69c4fec0e4f248e18da461d32326e"
+    }
+  ]
+}
