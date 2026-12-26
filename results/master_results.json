@@ -1,7 +1,7 @@
 {
   "article_id": "A38",
-  "version": "final_verified",
-  "note": "Synchronized 100% with authoritative R metafor rma.mv/CR2 output (a38_v32_rmamv_rmst_results.json) synchronized with authoritative R rma.mv/CR2 output.",
+  "version": "v4.1_Astra_Arbitrated_Authoritative",
+  "note": "Synchronized 100% with authoritative R metafor rma.mv/CR2 output (a38_v32_rmamv_rmst_results.json) and _WORK/stats_ledger.json; supersedes legacy pre-v3.2.2 Python IA3 draft.",
   "corpus_overview": {
     "k_contrasts_efs": 55,
     "n_families_efs": 48,
@@ -281,7 +281,10 @@
     "r2_median": 0.355,
     "r2_max": 0.6409,
     "n_below_iqwig_strong_07225": 24,
-    "n_below_iqwig_medium_049": 19
+    "n_below_iqwig_medium_049": 19,
+    "iqwig_ci_high_n": 0,
+    "iqwig_ci_medium_n": 18,
+    "iqwig_ci_low_n": 6
   },
   "loto_family_cv": {
     "group_col": "family_id",
@@ -601,9 +604,19 @@
     "pcr_primary_pct": 61.9,
     "pcr_def_specified_n": 163,
     "pcr_def_specified_pct": 36.3,
+    "pcr_def_unspecified_n": 286,
     "pcr_def_unspecified_pct": 63.7,
+    "pcr_primary_def_specified_n": 127,
+    "pcr_primary_def_specified_pct": 45.7,
+    "pcr_primary_def_unspecified_n": 151,
+    "pcr_primary_def_unspecified_pct": 54.3,
+    "non_pcr_primary_def_specified_n": 36,
+    "non_pcr_primary_def_specified_pct": 21.1,
     "rcb_any_n": 81,
     "rcb_any_pct": 18.0,
+    "rcb_prospective_n": 68,
+    "rcb_prospective_pct": 15.1,
+    "rcb_retrospective_n": 13,
     "retrospective_reg_n": 99,
     "retrospective_reg_pct": 22.0,
     "results_posted_n": 89,
@@ -625,7 +638,7 @@
       "fda_app": "BLA125409",
       "fda_neoadj_accel_date": "2013-09-30",
       "fda_regular_conversion_date": "2017-12-20",
-      "fda_endpoint_basis": "Accelerated on bpCR (+16.8% NeoSphere); converted to Regular on iDFS (APHINITY, 4.2 yr later)",
+      "fda_endpoint_basis": "Accelerated Approval (Sep 30, 2013) evaluated on FDA-preferred tpCR (ypT0/is ypN0: 39.3% vs 21.5%, Δ +17.8% in NeoSphere; primary trial endpoint bpCR +16.8%); converted to Regular Approval on APHINITY iDFS (Dec 20, 2017)",
       "ema_init_auth_date": "04/03/2013",
       "ema_neoadj_authorised": "True",
       "ema_endpoint_basis": "Standard Type II neoadjuvant extension (2015) requiring NeoSphere + TRYPHAENA + CLEOPATRA totality",
@@ -638,7 +651,7 @@
       "fda_app": "BLA125514",
       "fda_neoadj_accel_date": "",
       "fda_regular_conversion_date": "2021-07-26",
-      "fda_endpoint_basis": "ODAC 10-0 deferred pCR-only AA (Feb 9, 2021); Regular Approval granted Jul 26, 2021 (BLA 125514/S-089 & S-114) based on EFS HR 0.63 (P = 0.00031); final OS HR 0.66 (95% CI 0.50\u20130.87, FDA USPI Table 115)",
+      "fda_endpoint_basis": "ODAC 10-0 deferred pCR-only AA (Feb 9, 2021); Regular Approval granted Jul 26, 2021 (BLA 125514/S-089 & S-114) based on EFS HR 0.63 (P = 0.00031); final OS HR 0.66 (95% CI 0.50–0.87, FDA USPI Table 115)",
       "ema_init_auth_date": "17/07/2015",
       "ema_neoadj_authorised": "True",
       "ema_endpoint_basis": "Approved on KEYNOTE-522 EFS + pCR co-primary endpoints (2022)",
@@ -670,5 +683,354 @@
       "ema_endpoint_basis": "Authorised Dec 2020 via identical PK + tpCR bridging package",
       "concordance": "Concordant bridging (pCR remains accepted for route-of-administration & biosimilar equivalence)"
     }
-  ]
+  ],
+  "subtype_interaction_cr2": {
+    "her2_vs_tnbc_beta": 0.1286,
+    "her2_vs_tnbc_se_cr2": 0.2706,
+    "her2_vs_tnbc_df_satt": 4.71,
+    "her2_vs_tnbc_p_cr2": 0.6557,
+    "omnibus_4subtype_F": 1.437,
+    "omnibus_4subtype_df_num": 3,
+    "omnibus_4subtype_df_denom": 7.32,
+    "omnibus_4subtype_p_htz": 0.3081
+  },
+  "strict18_diagnostics_cr2": {
+    "arm_participants_n": 7191,
+    "allocated_effective_n": 7112,
+    "leverages": {
+      "KN522": 0.2222,
+      "IMP031": 0.0776,
+      "IMP050": 0.0555,
+      "neoMono": 0.0539,
+      "NOAH": 0.1894,
+      "KRISTINE": 0.0904,
+      "TRAIN2": 0.0477,
+      "PEONY": 0.0872,
+      "FeDeriCa": 0.0699,
+      "PREDIX": 0.0286,
+      "DB11": 0.0255,
+      "METIS": 0.0119,
+      "SB3": 0.0619,
+      "TROIKA": 0.1007,
+      "Bright_A": 0.1771,
+      "NeoSAMBA": 0.063,
+      "NATT": 0.0918,
+      "EribFAC": 0.5457
+    },
+    "residuals": {
+      "KN522": -0.16,
+      "IMP031": 0.1247,
+      "IMP050": -0.0337,
+      "neoMono": 0.2119,
+      "NOAH": 0.0885,
+      "KRISTINE": 0.8201,
+      "TRAIN2": 0.0048,
+      "PEONY": -0.1521,
+      "FeDeriCa": 0.2638,
+      "PREDIX": 0.2789,
+      "DB11": -0.2752,
+      "METIS": -0.5944,
+      "SB3": 0.217,
+      "TROIKA": 0.0254,
+      "Bright_A": 0.0621,
+      "NeoSAMBA": -0.3302,
+      "NATT": -0.1269,
+      "EribFAC": -0.4449
+    },
+    "loo_excl_eribfac": {
+      "label": "Strict-18 LOO excl. Eribulin-FAC (k=17)",
+      "k_contrasts": 17,
+      "n_families": 17,
+      "n_eff_total": 7065,
+      "intercept": 0.0386,
+      "intercept_se_cr2": 0.1026,
+      "intercept_ci_cr2": [
+        -0.205,
+        0.2822
+      ],
+      "slope": -0.707,
+      "slope_se_cr2": 0.1517,
+      "slope_df_satt": 8.53,
+      "slope_ci_cr2": [
+        -1.0529,
+        -0.361
+      ],
+      "slope_p_cr2": 0.0014,
+      "vcov_cr2": {
+        "v00": 0.0105,
+        "v01": -0.0121,
+        "v11": 0.023,
+        "t_crit_95": 2.2813
+      },
+      "r_weighted": -0.8191,
+      "abs_r_weighted": 0.8191,
+      "abs_r_boot_ci": [
+        0.7071,
+        0.9197
+      ],
+      "r2_weighted": 0.671,
+      "r2_weighted_boot_ci": [
+        0.5,
+        0.8459
+      ],
+      "r2_reml_var_reduction": 0.9255,
+      "tau2_null": 0.0847,
+      "tau2_full": 0.0063,
+      "I2_null_pct": 57.2,
+      "I2_resid_pct": 9.1,
+      "ste_log_or": 0.392,
+      "ste_or": 1.48,
+      "iqwig_a1005_grade": "Medium/Uncertain"
+    },
+    "loo_excl_kristine": {
+      "label": "Strict-18 LOO excl. KRISTINE (k=17)",
+      "k_contrasts": 17,
+      "n_families": 17,
+      "n_eff_total": 6668,
+      "intercept": -0.1339,
+      "intercept_se_cr2": 0.0721,
+      "intercept_ci_cr2": [
+        -0.3182,
+        0.0504
+      ],
+      "slope": -0.4144,
+      "slope_se_cr2": 0.1017,
+      "slope_df_satt": 2.74,
+      "slope_ci_cr2": [
+        -0.7561,
+        -0.0728
+      ],
+      "slope_p_cr2": 0.0316,
+      "vcov_cr2": {
+        "v00": 0.0052,
+        "v01": -0.0052,
+        "v11": 0.0103,
+        "t_crit_95": 3.361
+      },
+      "r_weighted": -0.798,
+      "abs_r_weighted": 0.798,
+      "abs_r_boot_ci": [
+        0.6724,
+        0.9073
+      ],
+      "r2_weighted": 0.6368,
+      "r2_weighted_boot_ci": [
+        0.4521,
+        0.8231
+      ],
+      "r2_reml_var_reduction": 1,
+      "tau2_null": 0.0339,
+      "tau2_full": 0,
+      "I2_null_pct": 34.9,
+      "I2_resid_pct": 0,
+      "ste_log_or": 0.172,
+      "ste_or": 1.19,
+      "iqwig_a1005_grade": "Medium/Uncertain"
+    },
+    "loo_excl_db11": {
+      "label": "Strict-18 LOO excl. DESTINY-Breast11 (k=17)",
+      "k_contrasts": 17,
+      "n_families": 17,
+      "n_eff_total": 6471,
+      "intercept": -0.0705,
+      "intercept_se_cr2": 0.1028,
+      "intercept_ci_cr2": [
+        -0.3183,
+        0.1772
+      ],
+      "slope": -0.4793,
+      "slope_se_cr2": 0.1628,
+      "slope_df_satt": 3.11,
+      "slope_ci_cr2": [
+        -0.9875,
+        0.029
+      ],
+      "slope_p_cr2": 0.0578,
+      "vcov_cr2": {
+        "v00": 0.0106,
+        "v01": -0.014,
+        "v11": 0.0265,
+        "t_crit_95": 3.1218
+      },
+      "r_weighted": -0.775,
+      "abs_r_weighted": 0.775,
+      "abs_r_boot_ci": [
+        0.7081,
+        0.9057
+      ],
+      "r2_weighted": 0.6007,
+      "r2_weighted_boot_ci": [
+        0.5014,
+        0.8202
+      ],
+      "r2_reml_var_reduction": 0.9659,
+      "tau2_null": 0.1039,
+      "tau2_full": 0.0035,
+      "I2_null_pct": 62.4,
+      "I2_resid_pct": 5.4,
+      "ste_log_or": 0.406,
+      "ste_or": 1.5,
+      "iqwig_a1005_grade": "Medium/Uncertain"
+    },
+    "strict_19_incl_brightb": {
+      "label": "Strict-19 incl. BrighTNess Arm B (k=19, 18 fam.)",
+      "k_contrasts": 19,
+      "n_families": 18,
+      "n_eff_total": 7351,
+      "intercept": -0.0788,
+      "intercept_se_cr2": 0.1004,
+      "intercept_ci_cr2": [
+        -0.3206,
+        0.1631
+      ],
+      "slope": -0.4809,
+      "slope_se_cr2": 0.1553,
+      "slope_df_satt": 3.19,
+      "slope_ci_cr2": [
+        -0.9593,
+        -0.0025
+      ],
+      "slope_p_cr2": 0.0493,
+      "vcov_cr2": {
+        "v00": 0.0101,
+        "v01": -0.0131,
+        "v11": 0.0241,
+        "t_crit_95": 3.0802
+      },
+      "r_weighted": -0.7807,
+      "abs_r_weighted": 0.7807,
+      "abs_r_boot_ci": [
+        0.7122,
+        0.9029
+      ],
+      "r2_weighted": 0.6095,
+      "r2_weighted_boot_ci": [
+        0.5072,
+        0.8153
+      ],
+      "r2_reml_var_reduction": 0.9777,
+      "tau2_null": 0.1008,
+      "tau2_full": 0.0022,
+      "I2_null_pct": 61.2,
+      "I2_resid_pct": 3.4,
+      "ste_log_or": 0.342,
+      "ste_or": 1.41,
+      "iqwig_a1005_grade": "Medium/Uncertain"
+    }
+  },
+  "ici_non_ici_reference_meta": {
+    "efs_k": 50,
+    "efs_n_families": 43,
+    "os_k": 33,
+    "os_n_families": 29,
+    "os_pure_tnbc_k": 2,
+    "os_pure_tnbc_trials": [
+      "Lobaplatin_TNBC",
+      "GeparQuinto_TNBC"
+    ]
+  },
+  "ici_3rct_non_ici_residuals": {
+    "KN522": {
+      "trial_id": "KEYNOTE-522",
+      "nct_id": "NCT03036488",
+      "n_total": 1174,
+      "pcr_exp": "494/784 (63.0%)",
+      "pcr_ctrl": "217/390 (55.6%)",
+      "delta_pcr_pct": 7.4,
+      "log_or_pcr": 0.306,
+      "or_pcr": 1.36,
+      "obs_efs_hr": 0.68,
+      "obs_efs_ci": [
+        0.54,
+        0.86
+      ],
+      "pred_efs_hr_non_ici": 0.838,
+      "pred_efs_pi95": [
+        0.582,
+        1.205
+      ],
+      "efs_residual_loghr": -0.2087,
+      "efs_excess_reduction_pct": 18.8,
+      "obs_os_hr": 0.64,
+      "obs_os_ci": [
+        0.49,
+        0.85
+      ],
+      "pred_os_hr_non_ici": 0.844,
+      "pred_os_pi95": [
+        0.544,
+        1.309
+      ],
+      "os_residual_loghr": -0.2766,
+      "os_excess_reduction_pct": 24.2
+    },
+    "IMP031": {
+      "trial_id": "IMpassion031",
+      "nct_id": "NCT03197935",
+      "n_total": 333,
+      "pcr_exp": "95/165 (57.6%)",
+      "pcr_ctrl": "69/168 (41.1%)",
+      "delta_pcr_pct": 16.5,
+      "log_or_pcr": 0.6664,
+      "or_pcr": 1.95,
+      "obs_efs_hr": 0.76,
+      "obs_efs_ci": [
+        0.47,
+        1.21
+      ],
+      "pred_efs_hr_non_ici": 0.747,
+      "pred_efs_pi95": [
+        0.516,
+        1.082
+      ],
+      "efs_residual_loghr": 0.0167,
+      "efs_excess_reduction_pct": -1.7,
+      "obs_os_hr": 0.56,
+      "obs_os_ci": [
+        0.3,
+        1.04
+      ],
+      "pred_os_hr_non_ici": 0.77,
+      "pred_os_pi95": [
+        0.486,
+        1.219
+      ],
+      "os_residual_loghr": -0.3181,
+      "os_excess_reduction_pct": 27.2
+    },
+    "GepNuevo": {
+      "trial_id": "GeparNuevo",
+      "nct_id": "NCT02685059",
+      "n_total": 174,
+      "pcr_exp": "47/88 (53.4%)",
+      "pcr_ctrl": "38/86 (44.2%)",
+      "delta_pcr_pct": 9.2,
+      "log_or_pcr": 0.3702,
+      "or_pcr": 1.45,
+      "obs_efs_hr": 0.56,
+      "obs_efs_ci": [
+        0.32,
+        0.99
+      ],
+      "pred_efs_hr_non_ici": 0.821,
+      "pred_efs_pi95": [
+        0.571,
+        1.181
+      ],
+      "efs_residual_loghr": -0.3825,
+      "efs_excess_reduction_pct": 31.8,
+      "obs_os_hr": 0.33,
+      "obs_os_ci": [
+        0.14,
+        0.79
+      ],
+      "pred_os_hr_non_ici": 0.83,
+      "pred_os_pi95": [
+        0.535,
+        1.289
+      ],
+      "os_residual_loghr": -0.9226,
+      "os_excess_reduction_pct": 60.3
+    }
+  }
 }

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-A38 final Supplementary Recompute & Master stats_ledger.json Builder:
-  - Reruns bivariate measurement-error REML and 24-spec multiverse on audited final ledger
+A38 v3.2 Supplementary Recompute & Master stats_ledger.json Builder:
+  - Reruns bivariate measurement-error REML and 24-spec multiverse on audited v3.2 ledger
     (KEYNOTE-522 full ITT N=1,174, 48 trial families, zero post-neoadjuvant adjuvant RCTs)
   - Pulls verified 449-trial ClinicalTrials.gov v2 census & Poisson deficits from existing raw output
   - Separates FDA/EMA regulatory triangulation cleanly (neoadjuvant approvals only;
@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path("article/Article 38 RCTpCRRCB")
 RES = ROOT / "_WORK/03_results"
 
 # Import bivariate REML helper from original 02_analyze_b17.py (read-only)
@@ -38,7 +38,7 @@ assert int((df_all["subtype"] == "HR+/HER2-").sum()) == 2
 kn = df.loc[df["contrast_id"] == "KN522"].iloc[0]
 assert int(kn["pcr_e1"]) == 494 and int(kn["pcr_n1"]) == 784 and int(kn["pcr_e0"]) == 217 and int(kn["pcr_n0"]) == 390
 
-# 1. Bivariate Measurement-Error REML on audited final ledger (Primary 55, Strict 18, Subtypes, OS)
+# 1. Bivariate Measurement-Error REML on audited v3.2.2 ledger (Primary 55, Strict 18, Subtypes, OS)
 def run_biv(sub, xcol="log_or_pcr", sex="se_log_or_pcr", ycol="log_hr_efs", sey="se_log_hr_efs", rho=-0.35):
     s = sub.dropna(subset=[xcol, sex, ycol, sey])
     res = b17.fit_bivariate_reml(s[xcol].values, s[sex].values, s[ycol].values, s[sey].values, rho_within=rho)
@@ -73,8 +73,10 @@ biv_v32 = {
     "rho_within_sens_neg05": run_biv(df, rho=-0.50),
 }
 
-# 2. 24-Specification Multiverse on audited final primary ledger (k=55 verifiable-SE contrasts)
+# 2. 24-Specification Multiverse on audited v3.2.2 primary ledger (k=55 verifiable-SE contrasts)
+# Include 1,500-replicate conditional family-cluster bootstrap CIs & exact CI-based IQWiG A10-05 grades
 mv_rows = []
+rng_mv = np.random.default_rng(20261226)
 subsets = [
     ("Primary_55_verifiable_SE", df),
     ("Primary_50_one_per_ctrl", df[df["is_primary_contrast"] == 1]),
@@ -84,11 +86,35 @@ subsets = [
 x_metrics = [("logOR", "log_or_pcr"), ("logRR", "log_rr_pcr"), ("delta_pCR", "delta_pcr")]
 w_modes = ["ivw_reml", "sample_size"]
 for sname, sdf in subsets:
+    fams = sdf["family_id"].unique()
+    fam_idx = [np.where(sdf["family_id"].values == f)[0] for f in fams]
     for xm_name, xcol in x_metrics:
         for wm in w_modes:
-            fit = b17.fit_wls_meta_reg(sdf[xcol].values, sdf["log_hr_efs"].values,
-                                       sdf["se_log_hr_efs"].values, n_eff=sdf["n_eff"].values,
-                                       weights_mode=wm)
+            xv = sdf[xcol].values
+            yv = sdf["log_hr_efs"].values
+            sev = sdf["se_log_hr_efs"].values
+            nev = sdf["n_eff"].values
+            fit = b17.fit_wls_meta_reg(xv, yv, sev, n_eff=nev, weights_mode=wm)
+            wv = nev.astype(float) if wm == "sample_size" else (1.0 / (sev ** 2 + fit["tau2"]))
+            br2 = []
+            for _ in range(1500):
+                picks = rng_mv.integers(0, len(fams), size=len(fams))
+                idx = np.concatenate([fam_idx[p] for p in picks])
+                xb, yb, wb = xv[idx], yv[idx], wv[idx]
+                mxb = np.sum(wb * xb) / np.sum(wb)
+                myb = np.sum(wb * yb) / np.sum(wb)
+                vx = np.sum(wb * (xb - mxb) ** 2)
+                vy = np.sum(wb * (yb - myb) ** 2)
+                if vx > 1e-12 and vy > 1e-12:
+                    rb = np.sum(wb * (xb - mxb) * (yb - myb)) / np.sqrt(vx * vy)
+                    br2.append(rb ** 2)
+            r2_lo, r2_hi = [float(q) for q in np.quantile(br2, [0.025, 0.975])]
+            if r2_lo >= 0.7225:
+                iq_ci = "High/Strong"
+            elif r2_hi <= 0.49:
+                iq_ci = "Low/Weak"
+            else:
+                iq_ci = "Medium/Uncertain"
             mv_rows.append({
                 "spec": f"{sname}__{xm_name}__{wm}",
                 "subset": sname, "x_metric": xm_name, "weights": wm,
@@ -96,8 +122,11 @@ for sname, sdf in subsets:
                 "slope": round(float(fit["slope"]), 4),
                 "p_val": float(fit["p_slope"]),
                 "r2": round(float(fit["r2"]), 4),
+                "r2_ci_lo": round(r2_lo, 4),
+                "r2_ci_hi": round(r2_hi, 4),
                 "iqwig_high_point_07225": bool(fit["r2"] >= 0.7225),
                 "iqwig_medium_point_049": bool(0.49 <= fit["r2"] < 0.7225),
+                "iqwig_ci_grade": iq_ci,
             })
 mv_df = pd.DataFrame(mv_rows)
 mv_df.to_csv(RES / "multiverse_24_specs_v32.csv", index=False)
@@ -107,22 +136,38 @@ reg_old = pd.read_csv(RES / "fda_ema_regulatory_triangulation.csv")
 is_post_nact = reg_old["pivotal_trial"].str.contains("KATHERINE|CREATE-X|OlympiA", case=False, na=False)
 reg_neoadj = reg_old[~is_post_nact].copy()
 reg_rescue_bg = reg_old[is_post_nact].copy()
+# Fix FDA pertuzumab pCR definition to verified FDA-preferred tpCR (ypT0/is ypN0: 39.3% vs 21.5%, Amiri-Kordestani CCR 2014)
+p_mask = reg_neoadj["agent"].str.contains("Pertuzumab \\(Perjeta\\)", regex=True, na=False)
+reg_neoadj.loc[p_mask, "fda_endpoint_basis"] = (
+    "Accelerated Approval (Sep 30, 2013) evaluated on FDA-preferred tpCR (ypT0/is ypN0: 39.3% vs 21.5%, Δ +17.8% in NeoSphere; primary trial endpoint bpCR +16.8%); converted to Regular Approval on APHINITY iDFS (Dec 20, 2017)"
+)
 reg_neoadj.to_csv(RES / "fda_ema_neoadjuvant_only_v32.csv", index=False)
 
 # 4. Exact 449-trial ClinicalTrials.gov v2 census counts DIRECTLY from ctgov_449_census_enriched.csv (ZERO fallbacks!)
 ct_df = pd.read_csv(RES / "ctgov_449_census_enriched.csv")
 n_ct = len(ct_df)
 assert n_ct == 449
+pcr_prim_mask = ct_df["pcr_primary"] == 1
 ct_exact = {
     "total_trials": int(n_ct),
     "total_enrollment_sum": int(old_mr.get("ctgov_census", {}).get("total_enrollment_sum", 152837)),
-    "pcr_primary_n": int((ct_df["pcr_primary"] == 1).sum()),
-    "pcr_primary_pct": round(float((ct_df["pcr_primary"] == 1).mean() * 100.0), 1),
+    "pcr_primary_n": int(pcr_prim_mask.sum()),
+    "pcr_primary_pct": round(float(pcr_prim_mask.mean() * 100.0), 1),
     "pcr_def_specified_n": int((ct_df["pcr_ambiguous"] == 0).sum()),
     "pcr_def_specified_pct": round(float((ct_df["pcr_ambiguous"] == 0).mean() * 100.0), 1),
+    "pcr_def_unspecified_n": int((ct_df["pcr_ambiguous"] == 1).sum()),
     "pcr_def_unspecified_pct": round(float((ct_df["pcr_ambiguous"] == 1).mean() * 100.0), 1),
+    "pcr_primary_def_specified_n": int((pcr_prim_mask & (ct_df["pcr_ambiguous"] == 0)).sum()),
+    "pcr_primary_def_specified_pct": round(float((ct_df.loc[pcr_prim_mask, "pcr_ambiguous"] == 0).mean() * 100.0), 1),
+    "pcr_primary_def_unspecified_n": int((pcr_prim_mask & (ct_df["pcr_ambiguous"] == 1)).sum()),
+    "pcr_primary_def_unspecified_pct": round(float((ct_df.loc[pcr_prim_mask, "pcr_ambiguous"] == 1).mean() * 100.0), 1),
+    "non_pcr_primary_def_specified_n": int(((~pcr_prim_mask) & (ct_df["pcr_ambiguous"] == 0)).sum()),
+    "non_pcr_primary_def_specified_pct": round(float((ct_df.loc[~pcr_prim_mask, "pcr_ambiguous"] == 0).mean() * 100.0), 1),
     "rcb_any_n": int((ct_df["has_rcb"] == 1).sum()),
     "rcb_any_pct": round(float((ct_df["has_rcb"] == 1).mean() * 100.0), 1),
+    "rcb_prospective_n": int(((ct_df["has_rcb"] == 1) & (ct_df["retro_reg"] == 0)).sum()),
+    "rcb_prospective_pct": round(float((((ct_df["has_rcb"] == 1) & (ct_df["retro_reg"] == 0)).mean()) * 100.0), 1),
+    "rcb_retrospective_n": int(((ct_df["has_rcb"] == 1) & (ct_df["retro_reg"] == 1)).sum()),
     "retrospective_reg_n": int((ct_df["retro_reg"] == 1).sum()),
     "retrospective_reg_pct": round(float((ct_df["retro_reg"] == 1).mean() * 100.0), 1),
     "results_posted_n": int((ct_df["has_results"] == 1).sum()),
@@ -137,10 +182,10 @@ ct_exact = {
     "completed_results_posted_pct": round(float(ct_df.loc[ct_df["is_completed_elig"] == 1, "res_event"].mean() * 100.0), 1),
 }
 
-# 5. Leave-one-family-out influence check inside Strict 18 core
+# 5. Leave-one-family-out influence check inside Strict 18 core (including Eribulin-FAC!)
 s18 = df[df["is_strict18"] == 1].copy()
 s18_inf = {}
-for drop_name in ["KRISTINE", "KEYNOTE-522", "DESTINY-Breast11", "METIS", "neoMono"]:
+for drop_name in ["Eribulin_FAC", "KRISTINE", "KEYNOTE-522", "DESTINY-Breast11", "METIS", "neoMono"]:
     sub = s18[s18["trial_id"] != drop_name]
     fit = b17.fit_wls_meta_reg(sub["log_or_pcr"].values, sub["log_hr_efs"].values,
                                sub["se_log_hr_efs"].values, n_eff=sub["n_eff"].values, weights_mode="ivw_reml")
@@ -150,15 +195,19 @@ for drop_name in ["KRISTINE", "KEYNOTE-522", "DESTINY-Breast11", "METIS", "neoMo
 # 6. Consolidate Master stats_ledger.json
 ledger = {
     "article_id": "A38",
-    "version": "final_verified",
-    "target_journal": "unspecified",
+    "version": "v4.1_Astra_Arbitrated",
+    "target_journal": "ESMO Open",
+    "target_journal_if": 10.6,
     "main_display_budget": "3F+2T",
     "causal_purge": r_res["causal_purge_verified"],
     "corpus": r_res["corpus_integrity"],
     "rmamv_cr2_models": r_res["rmamv_cr2_models"],
     "era_interaction_cr2": r_res["era_interaction_cr2"],
+    "subtype_interaction_cr2": r_res.get("subtype_interaction_cr2", {}),
+    "strict18_diagnostics_cr2": r_res.get("strict18_diagnostics_cr2", {}),
     "loto_family_cv": r_res["loto_family_cv"],
     "strict18_influence_checks": s18_inf,
+    "ici_non_ici_reference_meta": r_res.get("ici_non_ici_reference_meta", {}),
     "ici_3rct_non_ici_residuals": r_res["ici_3rct_non_ici_residuals"],
     "ici_3rct_rmst36": r_res["ici_3rct_rmst36"],
     "bivariate_me_reml_supp": biv_v32,
@@ -169,6 +218,9 @@ ledger = {
         "r2_max": round(float(mv_df["r2"].max()), 4),
         "n_below_iqwig_strong_07225": int((mv_df["r2"] < 0.7225).sum()),
         "n_below_iqwig_medium_049": int((mv_df["r2"] < 0.49).sum()),
+        "iqwig_ci_high_n": int((mv_df["iqwig_ci_grade"] == "High/Strong").sum()),
+        "iqwig_ci_medium_n": int((mv_df["iqwig_ci_grade"] == "Medium/Uncertain").sum()),
+        "iqwig_ci_low_n": int((mv_df["iqwig_ci_grade"] == "Low/Weak").sum()),
     },
     "ctgov_449_census_supp": ct_exact,
     "regulatory_neoadj_count": int(len(reg_neoadj)),
@@ -183,7 +235,7 @@ ledger = {
 with open(ROOT / "_WORK/stats_ledger.json", "w") as f:
     json.dump(ledger, f, ensure_ascii=False, indent=2)
 
-print("=== A38 final stats_ledger.json KEY SUMMARY ===")
+print("=== A38 v3.2 stats_ledger.json KEY SUMMARY ===")
 print("Bivariate ME-REML (Supp):", json.dumps(biv_v32, indent=2))
 print("Multiverse 24 (Supp):", json.dumps(ledger["multiverse_24_supp"], indent=2))
 print("Strict-18 Leave-One-Out:", json.dumps(s18_inf, indent=2))

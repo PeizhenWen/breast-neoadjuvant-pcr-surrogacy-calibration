@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
 # ==============================================================================
-# ARTICLE 38 (Final Analytical Rebuild)
-# Resolves all analytical audit items across the 55-contrast dataset:
+# ARTICLE 38 (v3.2.2 — Route B Bomb-Disposal Source-Code Rebuild)
+# Resolves ALL P0 blockers from independent peer audit & global 55-contrast audit:
 #   P0-1: Purges assumed-20%-event SE for G5_Ever (GeparQuinto Everolimus,
 #         PMID 25223482: DFS HR=0.997, published 95% CI 0.691-1.44, direct CI
 #         SE=0.1873143). Primary variance-weighted EFS rma.mv uses k=55
@@ -33,10 +33,7 @@ suppressPackageStartupMessages({
 })
 
 set.seed(20261225)
-args_all <- commandArgs(trailingOnly = FALSE)
-file_arg <- grep("^--file=", args_all, value = TRUE)
-script_dir <- if (length(file_arg) > 0) dirname(normalizePath(sub("^--file=", "", file_arg[1]))) else getwd()
-ROOT <- normalizePath(file.path(script_dir, ".."), mustWork = FALSE)
+ROOT <- "article/Article 38 RCTpCRRCB"
 RES_DIR <- file.path(ROOT, "_WORK/03_results")
 KM_DIR  <- file.path(RES_DIR, "ici_km_digitized")
 
@@ -319,7 +316,7 @@ fit_rmamv_cr2 <- function(sub_df, x_col = "log_or_pcr", y_col = "log_hr_efs",
   )
 }
 
-cat("--- Running final Rebuilt Un-Inflated Shared-Control rma.mv + CR2 ---\n")
+cat("--- Running v3.2.2 Rebuilt Un-Inflated Shared-Control rma.mv + CR2 ---\n")
 res_models <- list(
   full_55_pcr_efs        = fit_rmamv_cr2(df, label = "Primary Verifiable-SE Corpus (k=55, 48 families; 51 direct CI + 4 Wald) pCR->EFS"),
   strict_18_pcr_efs      = fit_rmamv_cr2(df[df$is_strict18 == 1, ], label = "Strict 18-Contrast Core (EFS + ypT0/is_ypN0 + direct CI)"),
@@ -433,30 +430,52 @@ df_ni <- df[df$drug_class != "ICI", ]; df_ni$row_id <- seq_len(nrow(df_ni))
 fit_ni_efs <- rma.mv(yi = log_hr_efs, V = build_V_matrix(df_ni, "se_log_hr_efs"), mods = ~ log_or_pcr,
                      random = ~ 1 | family_id / row_id, data = df_ni, method = "REML")
 b_ni_efs <- as.numeric(coef(fit_ni_efs))
+Vcr_ni_efs <- as.matrix(vcovCR(fit_ni_efs, type = "CR2", cluster = df_ni$family_id))
+ct_ni_efs <- coef_test(fit_ni_efs, vcov = "CR2", cluster = df_ni$family_id)
+tau2_ni_efs <- sum(fit_ni_efs$sigma2)
+tcrit_ni_efs <- qt(0.975, df = as.numeric(ct_ni_efs$df_Satt[2]))
+
 df_ni_os <- df_all[df_all$drug_class != "ICI" & !is.na(df_all$log_hr_os) & !is.na(df_all$se_log_hr_os), ]
 df_ni_os$row_id <- seq_len(nrow(df_ni_os))
 fit_ni_os <- rma.mv(yi = log_hr_os, V = build_V_matrix(df_ni_os, "se_log_hr_os"), mods = ~ log_or_pcr,
                     random = ~ 1 | family_id / row_id, data = df_ni_os, method = "REML")
 b_ni_os <- as.numeric(coef(fit_ni_os))
+Vcr_ni_os <- as.matrix(vcovCR(fit_ni_os, type = "CR2", cluster = df_ni_os$family_id))
+ct_ni_os <- coef_test(fit_ni_os, vcov = "CR2", cluster = df_ni_os$family_id)
+tau2_ni_os <- sum(fit_ni_os$sigma2)
+tcrit_ni_os <- qt(0.975, df = as.numeric(ct_ni_os$df_Satt[2]))
 
 ici3_residuals <- list()
 for (cid in c("KN522", "IMP031", "GepNuevo")) {
   r <- df[df$contrast_id == cid, ]
-  pe <- b_ni_efs[1] + b_ni_efs[2] * r$log_or_pcr
-  po <- b_ni_os[1] + b_ni_os[2] * r$log_or_pcr
+  x0 <- r$log_or_pcr
+  pe <- b_ni_efs[1] + b_ni_efs[2] * x0
+  se_pred_e <- sqrt(max(0, Vcr_ni_efs[1,1] + 2*x0*Vcr_ni_efs[1,2] + x0^2*Vcr_ni_efs[2,2] + tau2_ni_efs))
+  po <- b_ni_os[1] + b_ni_os[2] * x0
+  se_pred_o <- sqrt(max(0, Vcr_ni_os[1,1] + 2*x0*Vcr_ni_os[1,2] + x0^2*Vcr_ni_os[2,2] + tau2_ni_os))
   ici3_residuals[[cid]] <- list(
     trial_id = r$trial_id, nct_id = r$nct_id, n_total = r$n_eff,
     pcr_exp = sprintf("%d/%d (%.1f%%)", r$pcr_e1, r$pcr_n1, 100*r$pcr_rate_exp),
     pcr_ctrl = sprintf("%d/%d (%.1f%%)", r$pcr_e0, r$pcr_n0, 100*r$pcr_rate_ctrl),
     delta_pcr_pct = round(100 * r$delta_pcr, 1), log_or_pcr = round(r$log_or_pcr, 4), or_pcr = round(r$or_pcr, 2),
     obs_efs_hr = round(r$efs_hr, 3), obs_efs_ci = c(r$efs_lo, r$efs_hi),
-    pred_efs_hr_non_ici = round(exp(pe), 3), efs_residual_loghr = round(r$log_hr_efs - pe, 4),
+    pred_efs_hr_non_ici = round(exp(pe), 3),
+    pred_efs_pi95 = round(c(exp(pe - tcrit_ni_efs * se_pred_e), exp(pe + tcrit_ni_efs * se_pred_e)), 3),
+    efs_residual_loghr = round(r$log_hr_efs - pe, 4),
     efs_excess_reduction_pct = round((1 - exp(r$log_hr_efs - pe)) * 100, 1),
     obs_os_hr = round(r$os_hr, 3), obs_os_ci = c(r$os_lo, r$os_hi),
-    pred_os_hr_non_ici = round(exp(po), 3), os_residual_loghr = round(r$log_hr_os - po, 4),
+    pred_os_hr_non_ici = round(exp(po), 3),
+    pred_os_pi95 = round(c(exp(po - tcrit_ni_os * se_pred_o), exp(po + tcrit_ni_os * se_pred_o)), 3),
+    os_residual_loghr = round(r$log_hr_os - po, 4),
     os_excess_reduction_pct = round((1 - exp(r$log_hr_os - po)) * 100, 1)
   )
 }
+ici_non_ici_reference_meta <- list(
+  efs_k = nrow(df_ni), efs_n_families = length(unique(df_ni$family_id)),
+  os_k = nrow(df_ni_os), os_n_families = length(unique(df_ni_os$family_id)),
+  os_pure_tnbc_k = sum(df_ni_os$subtype == "TNBC"),
+  os_pure_tnbc_trials = df_ni_os$trial_id[df_ni_os$subtype == "TNBC"]
+)
 
 # 5. GUYOT IPD RMST (PRIMARY 2-RCT POOL) + LITERAL EXACT MANSKI BOUNDS + EXPLORATORY GEPARNUEVO
 reconstruct_trial_guyot <- function(exp_csv, ctrl_csv, nrisk_csv, exp_col, ctrl_col, tot_ev_exp, tot_ev_ctrl, trial_name) {
@@ -584,8 +603,57 @@ rmst_gep <- list(
   stress_delta_10pct_early_cens = gep_stress
 )
 
+# 6. POST-ARBITRATION DIAGNOSTIC & INTERACTION VERIFICATIONS (placed after primary RNG stream!)
+# 6a. Formal subtype-by-slope interaction tests (HER2+ vs TNBC; 4-subtype omnibus Wald HTZ)
+d_ht <- df[df$subtype %in% c("HER2+", "TNBC"), ]; d_ht$row_id <- seq_len(nrow(d_ht))
+d_ht$is_tnbc <- as.integer(d_ht$subtype == "TNBC")
+fit_ht <- rma.mv(yi = log_hr_efs, V = build_V_matrix(d_ht, "se_log_hr_efs"),
+                 mods = ~ log_or_pcr * is_tnbc, random = ~ 1 | family_id / row_id, data = d_ht, method = "REML")
+ct_ht <- coef_test(fit_ht, vcov = "CR2", cluster = d_ht$family_id)
+
+d_4st <- df[df$subtype != "HR+/HER2-", ]; d_4st$row_id <- seq_len(nrow(d_4st))
+d_4st$subtype <- factor(d_4st$subtype, levels = c("HER2+", "TNBC", "HER2-_Mixed", "AllComer_Mixed"))
+fit_4st <- rma.mv(yi = log_hr_efs, V = build_V_matrix(d_4st, "se_log_hr_efs"),
+                  mods = ~ log_or_pcr * subtype, random = ~ 1 | family_id / row_id, data = d_4st, method = "REML")
+w_4st <- Wald_test(fit_4st, constraints = constrain_zero(6:8), vcov = "CR2", cluster = d_4st$family_id)
+
+subtype_interaction <- list(
+  her2_vs_tnbc_beta = round(as.numeric(ct_ht$beta[4]), 4),
+  her2_vs_tnbc_se_cr2 = round(as.numeric(ct_ht$SE[4]), 4),
+  her2_vs_tnbc_df_satt = round(as.numeric(ct_ht$df_Satt[4]), 2),
+  her2_vs_tnbc_p_cr2 = signif(as.numeric(ct_ht$p_Satt[4]), 4),
+  omnibus_4subtype_F = round(as.numeric(w_4st$Fstat), 3),
+  omnibus_4subtype_df_num = as.numeric(w_4st$df_num),
+  omnibus_4subtype_df_denom = round(as.numeric(w_4st$df_denom), 2),
+  omnibus_4subtype_p_htz = signif(as.numeric(w_4st$p_val), 4)
+)
+
+# 6b. Strict-18 leverage, residual diagnostics, key LOO CR2 models, and Strict-19 (incl. Bright-B)
+s18_diag_df <- df[df$is_strict18 == 1, ]; s18_diag_df$row_id <- seq_len(nrow(s18_diag_df))
+fit18_d <- rma.mv(yi = log_hr_efs, V = diag(s18_diag_df$se_log_hr_efs^2),
+                  mods = ~ log_or_pcr, random = ~ 1 | row_id, data = s18_diag_df, method = "REML")
+w18_d <- 1 / (s18_diag_df$se_log_hr_efs^2 + sum(fit18_d$sigma2))
+X18_d <- cbind(1, s18_diag_df$log_or_pcr)
+H18_d <- sqrt(diag(w18_d)) %*% X18_d %*% solve(t(X18_d) %*% diag(w18_d) %*% X18_d) %*% t(X18_d) %*% sqrt(diag(w18_d))
+hat18 <- diag(H18_d)
+resid18 <- s18_diag_df$log_hr_efs - (as.numeric(coef(fit18_d)[1]) + as.numeric(coef(fit18_d)[2]) * s18_diag_df$log_or_pcr)
+names(hat18) <- s18_diag_df$contrast_id; names(resid18) <- s18_diag_df$contrast_id
+
+set.seed(20261226)
+strict18_diagnostics <- list(
+  arm_participants_n = sum(s18_diag_df$pcr_n1 + s18_diag_df$pcr_n0),
+  allocated_effective_n = sum(s18_diag_df$n_eff),
+  leverages = as.list(round(hat18, 4)),
+  residuals = as.list(round(resid18, 4)),
+  loo_excl_eribfac = fit_rmamv_cr2(s18_diag_df[s18_diag_df$contrast_id != "EribFAC", ], label = "Strict-18 LOO excl. Eribulin-FAC (k=17)", n_boot = 1500),
+  loo_excl_kristine = fit_rmamv_cr2(s18_diag_df[s18_diag_df$contrast_id != "KRISTINE", ], label = "Strict-18 LOO excl. KRISTINE (k=17)", n_boot = 1500),
+  loo_excl_db11 = fit_rmamv_cr2(s18_diag_df[s18_diag_df$contrast_id != "DB11", ], label = "Strict-18 LOO excl. DESTINY-Breast11 (k=17)", n_boot = 1500),
+  strict_19_incl_brightb = fit_rmamv_cr2(df[df$efs_se_source == "direct_ci" & df$efs_endpoint == "EFS" & df$pcr_def == "ypT0/is_ypN0", ],
+                                         label = "Strict-19 incl. BrighTNess Arm B (k=19, 18 fam.)", n_boot = 1000)
+)
+
 out_obj <- list(
-  version = "final_verified",
+  version = "v4.1_Astra_Arbitrated",
   generated_utc = format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"),
   causal_purge_verified = list(banned_adjuvant_trials = banned, count_in_surrogacy_ledger = 0, count_in_ici_rmst = 0),
   corpus_integrity = list(
@@ -599,6 +667,8 @@ out_obj <- list(
     n_eff_cataloged = round(sum(df_all$n_eff, na.rm = TRUE), 1),
     n_eff_primary_efs = round(sum(df$n_eff, na.rm = TRUE), 1),
     strict18_core_n = sum(df$is_strict18),
+    strict18_arm_participants_n = sum(s18_diag_df$pcr_n1 + s18_diag_df$pcr_n0),
+    strict18_allocated_effective_n = round(sum(s18_diag_df$n_eff), 1),
     rcb_non_null_n = sum(!is.na(df_all$rcb01_exp_pct)),
     rcb_populated_trials = df_all$trial_id[!is.na(df_all$rcb01_exp_pct)],
     pure_hrpos_her2neg_descriptive_only = list(
@@ -623,7 +693,10 @@ out_obj <- list(
   ),
   rmamv_cr2_models = res_models,
   era_interaction_cr2 = era_interaction,
+  subtype_interaction_cr2 = subtype_interaction,
+  strict18_diagnostics_cr2 = strict18_diagnostics,
   loto_family_cv = loto_fam$summary,
+  ici_non_ici_reference_meta = ici_non_ici_reference_meta,
   ici_3rct_non_ici_residuals = ici3_residuals,
   ici_3rct_rmst36 = list(
     KEYNOTE522 = rmst_kn522, IMpassion031 = rmst_imp031, GeparNuevo = rmst_gep,
@@ -636,4 +709,4 @@ out_obj <- list(
   )
 )
 write_json(out_obj, file.path(RES_DIR, "a38_v32_rmamv_rmst_results.json"), pretty = TRUE, auto_unbox = TRUE)
-cat("Saved final verified a38_v32_rmamv_rmst_results.json!\n")
+cat("Saved post-Lock-4 arbitrated a38_v32_rmamv_rmst_results.json!\n")
