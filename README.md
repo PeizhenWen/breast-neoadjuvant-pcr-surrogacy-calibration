@@ -1,4 +1,4 @@
-# Subtype-Calibrated Pathologic Response Surrogacy, Registry Endpoint Auditing, and Immunotherapy Restricted Mean Survival in Neoadjuvant Breast Cancer
+# Do Higher Pathologic Complete Response Rates Predict a Survival Benefit in Neoadjuvant Breast Cancer Trials?
 
 Reproducible data-acquisition scripts, trial-family-clustered multivariate meta-regression (`metafor::rma.mv` + `clubSandwich` CR2 pointwise Satterthwaite inference), co-primary integration of NSABP B-59/GeparDouze (`k = 56`), perioperative EFS and OS Kaplan–Meier digitization and RMST analysis (`IPDfromKM` + `survRM2`), HC3 modified Poisson registry modeling, figure-generation code, and frozen summary outputs accompanying the study above. All inputs derive exclusively from open-access ClinicalTrials.gov, PubMed/PMC, US FDA, and EU EMA public records.
 
