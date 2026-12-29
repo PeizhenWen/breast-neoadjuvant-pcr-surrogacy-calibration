@@ -1,60 +1,38 @@
 # Subtype-Calibrated Pathologic Response Surrogacy, Registry Endpoint Auditing, and Immunotherapy Restricted Mean Survival in Neoadjuvant Breast Cancer
 
-Reproducible data-acquisition scripts, trial-family-clustered multivariate meta-regression (`metafor::rma.mv` + `clubSandwich` CR2), immunotherapy Kaplan-Meier digitization and RMST analysis (`survRM2`), Python-R cross-verification, figure-generation code, and frozen summary tables accompanying the study above. All inputs derive exclusively from open-access ClinicalTrials.gov, PubMed, FDA, and EMA public records.
+Reproducible data-acquisition scripts, trial-family-clustered multivariate meta-regression (`metafor::rma.mv` + `clubSandwich` CR2 pointwise Satterthwaite inference), co-primary integration of NSABP B-59/GeparDouze (`k = 56`), perioperative EFS and OS Kaplan–Meier digitization and RMST analysis (`IPDfromKM` + `survRM2`), HC3 modified Poisson registry modeling, figure-generation code, and frozen summary outputs accompanying the study above. All inputs derive exclusively from open-access ClinicalTrials.gov, PubMed/PMC, US FDA, and EU EMA public records.
 
 ## Contents
 
 ### `code/`
-- `code/01_download_full_data.py`
-- `code/01b_download_supplemental_rcts.py`
-- `code/01c_download_more_rcts.py`
-- `code/02_analyze_b17.py`
-- `code/02b_r_cross_verify.R`
-- `code/02c_digitize_ici_km.py`
-- `code/02d_v32_a38_rmamv_and_rmst.R`
-- `code/02e_v32_a38_supp_and_ledger.py`
-- `code/04_make_figures.py`
+- `code/01_download_full_data.py`, `code/01b_download_supplemental_rcts.py`, `code/01c_download_more_rcts.py`: Public ClinicalTrials.gov v2, PubMed E-utilities, FDA, and EMA data retrieval.
+- `code/02_analyze_cohort.py`: Trial curation, variance provenance audit, bivariate measurement-error REML helpers, and ClinicalTrials.gov feature extraction.
+- `code/02c_digitize_ici_km.py`: High-resolution pixel digitization of KEYNOTE-522 (FDA BLA 125514 Fig 46 EFS & Fig 47 OS) and IMpassion031 (Nature Medicine 2025 Fig 2a EFS & Fig 2d OS) Kaplan–Meier curves.
+- `code/02d_rmamv_and_rmst.R`: Primary (`k = 55`, 48 families) and co-primary (`k = 56`, 49 families) hierarchical multivariate REML meta-regressions with pointwise Bell–McCaffrey/Satterthwaite `df(x)` CR2 inference, valid global STE bounds, intact-family LOTO cross-validation, subtype/era interactions, Eribulin-FAC P-consistent SE & GeparTrio/NATT sensitivities, and reconstructed-IPD perioperative EFS (36m) and OS (36m & 60m) RMST with bounded early-censoring stress testing.
+- `code/02e_supp_and_poisson.py`: Exploratory bivariate ME-REML, 24-specification multiverse with 1,500-replicate family-cluster bootstrap CIs, HC3 robust-variance modified Poisson regressions on the 449-trial ClinicalTrials.gov subset, and `stats_ledger.json` synthesis.
+- `code/02b_r_cross_verify.R`: Independent Python–R cross-verification.
+- `code/04_make_figures.py`: Publication-grade vector PDF & 300-DPI PNG generation for Figures 1–3 and Supplementary Figures S1–S3 (including PRISMA 2020 flow diagram).
 
 ### `results/`
-- `results/a38_v32_rmamv_rmst_results.json`
-- `results/ctgov_449_census_enriched.csv`
-- `results/ctgov_poisson_dataset.csv`
-- `results/fda_ema_neoadjuvant_only_v32.csv`
-- `results/fda_ema_regulatory_triangulation.csv`
-- `results/ici_km_digitized/IMpassion031_EFS_atezo_coords.csv`
-- `results/ici_km_digitized/IMpassion031_EFS_nrisk.csv`
-- `results/ici_km_digitized/IMpassion031_EFS_placebo_coords.csv`
-- `results/ici_km_digitized/IMpassion031_guyot_ipd.csv`
-- `results/ici_km_digitized/KEYNOTE-522_guyot_ipd.csv`
-- `results/ici_km_digitized/KEYNOTE522_EFS_nrisk.csv`
-- `results/ici_km_digitized/KEYNOTE522_EFS_pembro_coords.csv`
-- `results/ici_km_digitized/KEYNOTE522_EFS_placebo_coords.csv`
-- `results/ici_km_digitized/digitization_calibration.json`
-- `results/loto_family_v32_predictions.csv`
-- `results/loto_pcr_efs_predictions.csv`
-- `results/master_results.json`
-- `results/master_surrogacy_ledger.csv`
-- `results/master_surrogacy_ledger_v32.csv`
-- `results/multiverse_24_specs.csv`
-- `results/multiverse_24_specs_v32.csv`
-- `results/r_cross_verification.json`
+- `results/rmamv_rmst_results.json` & `results/stats_ledger.json`: Complete statistical model ledger, pointwise CR2 bands, LOTO metrics, HC3 modified Poisson aRRs, and perioperative EFS/OS RMST outputs.
+- `results/master_surrogacy_ledger_locked55.csv` & `results/master_surrogacy_ledger_coprimary56.csv`: Audited 55-contrast locked and 56-contrast co-primary contrast catalogs.
+- `results/loto_family_locked55_predictions.csv` & `results/loto_family_coprimary56_predictions.csv`: Trial-family LOTO cross-validation predictions.
+- `results/multiverse_24_specs.csv`: 24-specification multiverse with 95% bootstrap CIs and CI-based IQWiG A10-05 grades.
+- `results/ctgov_449_census_enriched.csv`, `results/ctgov_poisson_dataset.csv`, `results/ctgov_poisson_hc3_results.csv`: 449-trial pCR/RCB-mentioning ClinicalTrials.gov subset and HC3 modified Poisson adjusted risk ratios.
+- `results/fda_ema_neoadjuvant_only.csv`: US FDA and EU EMA neoadjuvant regulatory chronology.
+- `results/ici_km_digitized/`: Digitized EFS & OS coordinates, Number-at-Risk tables, Guyot-reconstructed IPD CSVs, and calibration metadata for KEYNOTE-522 and IMpassion031.
 
 ### `environment/`
-- `environment/manifest_sha256.json`
-- `environment/python_environment.txt`
-- `environment/r_session_info.txt`
+- `environment/manifest_sha256.json`: SHA-256 checksums for all code and result files.
+- `environment/python_environment.txt` & `environment/r_session_info.txt`: Recorded runtime software versions.
 
 ## Reproduction
 
-1. Install the Python and R dependencies recorded in `environment/python_environment.txt` and `environment/r_session_info.txt`.
-2. Verify file integrity against `environment/manifest_sha256.json`.
-3. Execute the data-acquisition, statistical analysis, cross-verification, and figure-generation scripts in order:
-
 ```bash
-python3 code/01_download_full_data.py && python3 code/01b_download_supplemental_rcts.py && python3 code/01c_download_more_rcts.py
-python3 code/02_analyze_b17.py && python3 code/02c_digitize_ici_km.py
-Rscript code/02d_v32_a38_rmamv_and_rmst.R && python3 code/02e_v32_a38_supp_and_ledger.py
-Rscript code/02b_r_cross_verify.R && python3 code/04_make_figures.py
+python3 code/02c_digitize_ici_km.py
+Rscript code/02d_rmamv_and_rmst.R
+python3 code/02e_supp_and_poisson.py
+python3 code/04_make_figures.py
 ```
 
 ## License

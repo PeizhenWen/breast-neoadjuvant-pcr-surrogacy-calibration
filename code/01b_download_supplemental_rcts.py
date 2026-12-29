@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Supplemental PubMed XML Fetcher for Companion pCR & Long-Term Survival Readouts
-so that 100% of paired trial contrasts in Article 38 (B17) are verbatim-backed
+so that 100% of paired trial contrasts in Neoadjuvant Breast Cancer Surrogacy Study (cohort) are verbatim-backed
 by local downloaded PubMed XML / CT.gov v2 JSON in _WORK/01_raw_data/.
 """
 import hashlib
@@ -15,7 +15,7 @@ import requests
 BASE_DIR = Path(__file__).resolve().parents[2]
 RAW_DIR = BASE_DIR / "_WORK/01_raw_data"
 VER_DIR = BASE_DIR / "_WORK/06_verification"
-HEADERS = {"User-Agent": "NeoadjSurrogacyAudit/1.0 (mailto:academic@research.org)"}
+HEADERS = {"User-Agent": "NeoadjSurrogacyAudit/1.0 (mailto:wenpeizhen1996@163.com)"}
 
 
 def req_get(url, params):

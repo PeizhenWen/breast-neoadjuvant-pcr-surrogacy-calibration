@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Targeted Companion PubMed Abstract Fetcher for Article 38 (B17)
+Targeted Companion PubMed Abstract Fetcher for Neoadjuvant Breast Cancer Surrogacy Study (cohort)
 Completes exact paired pCR + EFS/DFS/OS HR pairs for all major 2005-2026
 randomized neoadjuvant breast cancer trials so every single number is 100%
 verbatim-verified against local raw XML in _WORK/01_raw_data/.
@@ -16,7 +16,7 @@ import requests
 BASE_DIR = Path(__file__).resolve().parents[2]
 RAW_DIR = BASE_DIR / "_WORK/01_raw_data"
 VER_DIR = BASE_DIR / "_WORK/06_verification"
-HEADERS = {"User-Agent": "NeoadjSurrogacyAudit/1.0 (mailto:academic@research.org)"}
+HEADERS = {"User-Agent": "NeoadjSurrogacyAudit/1.0 (mailto:wenpeizhen1996@163.com)"}
 
 
 def req_get(url, params):

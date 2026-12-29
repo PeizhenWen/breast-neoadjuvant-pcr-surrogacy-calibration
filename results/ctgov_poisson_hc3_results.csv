@@ -1,0 +1,13 @@
+model,outcome,n,events,predictor,aRR,ci_lo,ci_hi,p_val
+ambiguous_pcr_among_pcr_primary,pcr_ambiguous,278,151,is_industry,0.645,0.478,0.872,0.004289
+ambiguous_pcr_among_pcr_primary,pcr_ambiguous,278,151,is_phase3,0.849,0.673,1.071,0.1673
+ambiguous_pcr_among_pcr_primary,pcr_ambiguous,278,151,post_2018,0.524,0.424,0.646,1.716e-09
+retrospective_registration_all449,retro_reg,449,99,is_industry,0.604,0.358,1.019,0.05885
+retrospective_registration_all449,retro_reg,449,99,is_phase3,0.834,0.565,1.231,0.3604
+retrospective_registration_all449,retro_reg,449,99,post_2018,0.385,0.27,0.55,1.45e-07
+no_results_ge12m_all_eligible235,no_results,235,149,is_industry,0.384,0.256,0.575,3.482e-06
+no_results_ge12m_all_eligible235,no_results,235,149,is_phase3,1.211,0.994,1.474,0.05713
+no_results_ge12m_all_eligible235,no_results,235,149,post_2018,1.291,1.078,1.545,0.005397
+no_results_ge12m_confirmed_completed126,no_results,126,61,is_industry,0.398,0.238,0.667,0.000465
+no_results_ge12m_confirmed_completed126,no_results,126,61,is_phase3,1.177,0.824,1.681,0.3716
+no_results_ge12m_confirmed_completed126,no_results,126,61,post_2018,1.207,0.8,1.822,0.3691

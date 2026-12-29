@@ -1,5 +1,5 @@
 {
-  "schema_version": "final_audited_k55_48fam",
+  "schema_version": "1.0_audited_k55_48fam",
   "r_version": "R version 4.5.3 (2026-03-11)",
   "k_contrasts": 55,
   "n_families": 48,

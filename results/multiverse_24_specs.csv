@@ -1,25 +1,25 @@
-spec_id,label,domain,k,r2,slope,p_slope,ste_or
-M01,Primary: IVW-REML WLS (log-OR pCR -> log-HR EFS),Primary,55,0.35101641847416654,-0.3328165105981395,1.8867305981107757e-06,1.7852949430222202
-M02,Sample-size weighted WLS (CTNeoBC/Conforti weight),Weighting,55,0.34013721650062834,-0.392817959744739,2.973390231932628e-06,1.0524027468009238
-M03,Fixed-effect IVW WLS (tau^2 = 0),Weighting,55,0.3233763595303992,-0.3189760210884704,5.913855500877953e-06,1.0
-M04,"Bivariate ME-REML (rho_within = -0.35, Primary Deattenuated)",Bivariate ME,55,0.7864920395681176,-0.6192593328720296,,1.4760484394082116
-M05,Bivariate ME-REML (rho_within = 0.00),Bivariate ME,55,0.9999999732327784,-0.733110953376199,,1.170894652274037
-M06,Bivariate ME-REML (rho_within = -0.50),Bivariate ME,55,0.6376115980486406,-0.5402071915541924,,1.635473524629875
-M07,Absolute Delta-pCR risk difference (IVW-REML),Metric,55,0.38206593391483834,-2.248749216360874,5.43882782270831e-07,1.1171592118895222
-M08,"Log Relative Risk (log-RR pCR, Conforti BMJ metric)",Metric,55,0.2804501446147615,-0.37213101827599593,3.217863226593683e-05,1.7039074855937069
-M09,FDA-standard ypT0/is ypN0 definition only,pCR Definition,33,0.5079592301407194,-0.5072473987119338,3.3629063857609894e-06,1.8263657097617814
-M10,Breast+Node combined (ypT0/is ypN0 + ypT0 ypN0),pCR Definition,42,0.4055341316125022,-0.4452589625849056,7.827549557912525e-06,1.9104537788043046
-M11,Strict ypT0 ypN0 definition only,pCR Definition,9,0.14751247123099787,-0.22731416600688614,0.32391196243286013,
-M12,Phase III RCTs only,Trial Design,36,0.3335379155673188,-0.4642537221459178,0.00022597839984908258,1.826317146995547
-M13,Phase II RCTs only,Trial Design,19,0.5086232215325139,-0.29295061178431714,0.0007949977089397368,1.3181257955221162
-M14,Single primary contrast per trial (no multi-arm repeats),Trial Design,50,0.3251345512547422,-0.32114251971042196,1.5407287830342412e-05,1.9171120181988144
-M15,Direct published 95% CI only (excl. P-value SEs),Data Provenance,51,0.3634042380219801,-0.3419759299012175,2.8526020069308865e-06,1.8135049832870431
-M16,Pure neoadjuvant only (excl. post-surgery continuation),Adjuvant Confounding,40,0.32327841132481394,-0.2976261576872464,0.0001293511727462773,2.1246411590559484
-M17,Perioperative adjuvant-continuation trials only,Adjuvant Confounding,15,0.5807946491769185,-0.573709993304111,0.0011501343394673287,1.358704856113331
-M18,Mature follow-up >= 36 months,Maturity,53,0.3549918995551724,-0.33297532750476466,2.5176948316537236e-06,1.819918859625474
-M19,Mature follow-up >= 48 months,Maturity,38,0.3793703770780573,-0.3029747601965998,3.847103539947234e-05,1.1870488621998025
-M20,Mature follow-up >= 60 months,Maturity,27,0.3188385741944961,-0.26943341218052647,0.0021521718958832656,1.8966591749554134
-M21,Large trials only (N_eff >= 200),Sample Size,43,0.2906056324085249,-0.3065924301145616,0.0001916345188517809,2.0220546657680725
-M22,Robust Huber M-estimator regression,Robust/Outlier,55,0.46175756027492176,-0.3825253915413861,5.522742132791453e-12,
-M23,Robust Tukey biweight M-estimator regression,Robust/Outlier,55,0.5010983221181937,-0.3795792925212027,7.199830095194614e-11,
-M24,Excluding high-Cook's-D outliers (Cook's D > 4/n),Robust/Outlier,52,0.4019217707574636,-0.40505320618695145,5.0906318399896e-07,1.3343305554720937
+spec,subset,x_metric,weights,k,n_families,slope,p_val,r2,r2_ci_lo,r2_ci_hi,iqwig_high_point_07225,iqwig_medium_point_049,iqwig_ci_grade
+Primary_55_verifiable_SE__logOR__ivw_reml,Primary_55_verifiable_SE,logOR,ivw_reml,55,48,-0.3318,2.1374664406981018e-06,0.348,0.2289,0.5155,False,False,Medium/Uncertain
+Primary_55_verifiable_SE__logOR__sample_size,Primary_55_verifiable_SE,logOR,sample_size,55,48,-0.3913,3.590520280861491e-06,0.3356,0.2168,0.513,False,False,Medium/Uncertain
+Primary_55_verifiable_SE__logRR__ivw_reml,Primary_55_verifiable_SE,logRR,ivw_reml,55,48,-0.3712,3.422542820003973e-05,0.2788,0.1763,0.4482,False,False,Low/Weak
+Primary_55_verifiable_SE__logRR__sample_size,Primary_55_verifiable_SE,logRR,sample_size,55,48,-0.4236,0.00030777685389246374,0.2196,0.1315,0.4183,False,False,Low/Weak
+Primary_55_verifiable_SE__delta_pCR__ivw_reml,Primary_55_verifiable_SE,delta_pCR,ivw_reml,55,48,-2.2435,6.644798377102562e-07,0.3782,0.1834,0.566,False,False,Medium/Uncertain
+Primary_55_verifiable_SE__delta_pCR__sample_size,Primary_55_verifiable_SE,delta_pCR,sample_size,55,48,-2.6315,7.920022143898478e-08,0.4224,0.2451,0.6064,False,False,Medium/Uncertain
+Primary_50_one_per_ctrl__logOR__ivw_reml,Primary_50_one_per_ctrl,logOR,ivw_reml,50,48,-0.3202,1.709122566960974e-05,0.3223,0.2115,0.4903,False,False,Medium/Uncertain
+Primary_50_one_per_ctrl__logOR__sample_size,Primary_50_one_per_ctrl,logOR,sample_size,50,48,-0.3838,2.0260561530575635e-05,0.3177,0.1941,0.5035,False,False,Medium/Uncertain
+Primary_50_one_per_ctrl__logRR__ivw_reml,Primary_50_one_per_ctrl,logRR,ivw_reml,50,48,-0.3524,0.00016490137404126325,0.2582,0.1591,0.4241,False,False,Low/Weak
+Primary_50_one_per_ctrl__logRR__sample_size,Primary_50_one_per_ctrl,logRR,sample_size,50,48,-0.4069,0.0010161677420588613,0.2033,0.1197,0.404,False,False,Low/Weak
+Primary_50_one_per_ctrl__delta_pCR__ivw_reml,Primary_50_one_per_ctrl,delta_pCR,ivw_reml,50,48,-2.2797,6.496115459360121e-06,0.3496,0.1717,0.5673,False,False,Medium/Uncertain
+Primary_50_one_per_ctrl__delta_pCR__sample_size,Primary_50_one_per_ctrl,delta_pCR,sample_size,50,48,-2.6774,6.114799243095897e-07,0.4075,0.2137,0.5994,False,False,Medium/Uncertain
+Direct_CI_51_only__logOR__ivw_reml,Direct_CI_51_only,logOR,ivw_reml,51,45,-0.3412,3.197169329802446e-06,0.3605,0.2374,0.5247,False,False,Medium/Uncertain
+Direct_CI_51_only__logOR__sample_size,Direct_CI_51_only,logOR,sample_size,51,45,-0.4013,6.152937070085864e-06,0.3438,0.2194,0.5321,False,False,Medium/Uncertain
+Direct_CI_51_only__logRR__ivw_reml,Direct_CI_51_only,logRR,ivw_reml,51,45,-0.3845,4.7785665800572956e-05,0.2888,0.1826,0.4792,False,False,Low/Weak
+Direct_CI_51_only__logRR__sample_size,Direct_CI_51_only,logRR,sample_size,51,45,-0.4407,0.0004259936566657745,0.2258,0.1378,0.4471,False,False,Low/Weak
+Direct_CI_51_only__delta_pCR__ivw_reml,Direct_CI_51_only,delta_pCR,ivw_reml,51,45,-2.3048,7.53864773088076e-07,0.3964,0.2159,0.5915,False,False,Medium/Uncertain
+Direct_CI_51_only__delta_pCR__sample_size,Direct_CI_51_only,delta_pCR,sample_size,51,45,-2.6937,1.2719137034380568e-07,0.4374,0.2423,0.6148,False,False,Medium/Uncertain
+Strict_18_EFS_ypT0isN0__logOR__ivw_reml,Strict_18_EFS_ypT0isN0,logOR,ivw_reml,18,18,-0.4811,0.0002091832414196482,0.594,0.4913,0.8041,False,True,Medium/Uncertain
+Strict_18_EFS_ypT0isN0__logOR__sample_size,Strict_18_EFS_ypT0isN0,logOR,sample_size,18,18,-0.763,7.969337927650297e-05,0.6325,0.4623,0.8128,False,True,Medium/Uncertain
+Strict_18_EFS_ypT0isN0__logRR__ivw_reml,Strict_18_EFS_ypT0isN0,logRR,ivw_reml,18,18,-0.572,0.0008312466083746375,0.5127,0.3723,0.7991,False,True,Medium/Uncertain
+Strict_18_EFS_ypT0isN0__logRR__sample_size,Strict_18_EFS_ypT0isN0,logRR,sample_size,18,18,-0.9549,0.0020580385751260265,0.4574,0.2873,0.6994,False,False,Medium/Uncertain
+Strict_18_EFS_ypT0isN0__delta_pCR__ivw_reml,Strict_18_EFS_ypT0isN0,delta_pCR,ivw_reml,18,18,-2.7296,0.0004037013208142188,0.553,0.277,0.7683,False,True,Medium/Uncertain
+Strict_18_EFS_ypT0isN0__delta_pCR__sample_size,Strict_18_EFS_ypT0isN0,delta_pCR,sample_size,18,18,-3.6944,6.58853466026546e-05,0.6409,0.3757,0.8319,False,True,Medium/Uncertain

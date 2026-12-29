@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Stage 1 Real Public Data Downloader — Article 38 (B17)
+Stage 1 Real Public Data Downloader — Neoadjuvant Breast Cancer Surrogacy Study (cohort)
 Neoadjuvant Breast Cancer RCTs pCR & RCB Surrogacy Calibration, Adjuvant-Rescue
 Attenuation & ClinicalTrials.gov Outcome Switching (2005-2026).
 
@@ -27,7 +27,7 @@ VER_DIR = BASE_DIR / "_WORK/06_verification"
 RAW_DIR.mkdir(parents=True, exist_ok=True)
 VER_DIR.mkdir(parents=True, exist_ok=True)
 
-HEADERS = {"User-Agent": "NeoadjSurrogacyAudit/1.0 (mailto:academic@research.org)"}
+HEADERS = {"User-Agent": "NeoadjSurrogacyAudit/1.0 (mailto:wenpeizhen1996@163.com)"}
 
 
 def sha256_file(path: Path) -> str:
@@ -436,7 +436,7 @@ def write_sha256_locks():
 
 def main():
     print("=" * 72)
-    print("ARTICLE 38 (B17) — STAGE 1 REAL PUBLIC DATA DOWNLOADER")
+    print("ARTICLE 38 (cohort) — STAGE 1 REAL PUBLIC DATA DOWNLOADER")
     print("=" * 72)
     ct = download_ctgov_census()
     download_ema_epar()

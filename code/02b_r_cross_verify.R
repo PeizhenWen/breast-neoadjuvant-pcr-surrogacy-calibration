@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Article 38 (final) — Independent R 4.5 Cross-Verification of Audited Surrogacy Ledger & Models
+# Neoadjuvant Breast Cancer Surrogacy Study (1.0) — Independent R 4.5 Cross-Verification of Audited Surrogacy Ledger & Models
 suppressPackageStartupMessages({
   library(jsonlite)
   library(sandwich)
@@ -7,18 +7,15 @@ suppressPackageStartupMessages({
   library(MASS)
 })
 
-args_all <- commandArgs(trailingOnly = FALSE)
-file_arg <- grep("^--file=", args_all, value = TRUE)
-script_dir <- if (length(file_arg) > 0) dirname(normalizePath(sub("^--file=", "", file_arg[1]))) else getwd()
-base_dir <- normalizePath(file.path(script_dir, ".."), mustWork = FALSE)
+base_dir <- "."
 res_dir  <- file.path(base_dir, "_WORK", "03_results")
 ver_dir  <- file.path(base_dir, "_WORK", "06_verification")
 
-df <- read.csv(file.path(res_dir, "master_surrogacy_ledger_v32.csv"), stringsAsFactors = FALSE)
+df <- read.csv(file.path(res_dir, "master_surrogacy_ledger_locked55.csv"), stringsAsFactors = FALSE)
 df <- df[df$included_primary_efs == 1, ]
 ct <- read.csv(file.path(res_dir, "ctgov_poisson_dataset.csv"), stringsAsFactors = FALSE)
 py <- fromJSON(file.path(res_dir, "master_results.json"))
-v32_mv <- read.csv(file.path(res_dir, "multiverse_24_specs_v32.csv"), stringsAsFactors = FALSE)
+v32_mv <- read.csv(file.path(res_dir, "multiverse_24_specs.csv"), stringsAsFactors = FALSE)
 v32_ledger <- fromJSON(file.path(base_dir, "_WORK", "stats_ledger.json"))
 
 fit_wls_r <- function(x, y, se_y, n_eff, mode = "ivw_reml") {
@@ -84,7 +81,7 @@ fit_biv_reml_r <- function(s, se_s, t, se_t, rho_w = -0.35) {
   list(k = length(s), r2_trial_reml = max(0, min(1, (d12^2) / (d11 * d22))), slope_reml = d12 / d11)
 }
 
-# Cross-verify final audited 55-contrast ledger (with KEYNOTE-522 full ITT)
+# Cross-verify 1.0 audited 55-contrast ledger (with KEYNOTE-522 full ITT)
 r_pcr_efs_ivw <- fit_wls_r(df$log_or_pcr, df$log_hr_efs, df$se_log_hr_efs, df$n_eff, "ivw_reml")
 r_pcr_efs_ss  <- fit_wls_r(df$log_or_pcr, df$log_hr_efs, df$se_log_hr_efs, df$n_eff, "sample_size")
 r_pcr_efs_biv <- fit_biv_reml_r(df$log_or_pcr, df$se_log_or_pcr, df$log_hr_efs, df$se_log_hr_efs, -0.35)
@@ -96,7 +93,7 @@ r_pcr_os_ivw  <- fit_wls_r(df_os$log_or_pcr, df_os$log_hr_os, df_os$se_log_hr_os
 r_efs_os_ivw  <- fit_wls_r(df_os$log_hr_efs, df_os$log_hr_os, df_os$se_log_hr_os, df_os$n_eff, "ivw_reml")
 r_efs_os_biv  <- fit_biv_reml_r(df_os$log_hr_efs, df_os$se_log_hr_efs, df_os$log_hr_os, df_os$se_log_hr_os, 0.50)
 
-# Purified final subtypes (pure HR+/HER2- k=2 descriptive only)
+# Purified 1.0 subtypes (pure HR+/HER2- k=2 descriptive only)
 sub_checks <- list()
 for (st in c("HER2+", "TNBC", "HER2-_Mixed", "AllComer_Mixed")) {
   sub <- df[df$subtype == st, ]
@@ -112,7 +109,7 @@ m_nores <- glm(no_results ~ is_industry + is_phase3 + era_trans + era_modern + i
                data = ct_elig, family = poisson(link = "log"))
 ct_nores <- coeftest(m_nores, vcov = vcovHC(m_nores, type = "HC0"))
 
-# Exact comparison against Python final outputs (multiverse_24_specs_v32.csv + stats_ledger.json + master_results.json)
+# Exact comparison against Python 1.0 outputs (multiverse_24_specs.csv + stats_ledger.json + master_results.json)
 mv_p55_ivw <- v32_mv[v32_mv$spec == "Primary_55_verifiable_SE__logOR__ivw_reml", ]
 mv_p55_ss  <- v32_mv[v32_mv$spec == "Primary_55_verifiable_SE__logOR__sample_size", ]
 mv_s18_ivw <- v32_mv[v32_mv$spec == "Strict_18_EFS_ypT0isN0__logOR__ivw_reml", ]
@@ -130,7 +127,7 @@ deltas <- list(
 max_delta <- max(unlist(deltas))
 
 out <- list(
-  schema_version = "final_audited_k55_48fam",
+  schema_version = "1.0_audited_k55_48fam",
   r_version = R.version.string,
   k_contrasts = nrow(df),
   n_families = length(unique(df$family_id)),
@@ -154,7 +151,7 @@ out <- list(
 
 write_json(out, file.path(res_dir, "r_cross_verification.json"), auto_unbox = TRUE, pretty = TRUE)
 capture.output(sessionInfo(), file = file.path(ver_dir, "r_session_info.txt"))
-cat("================ R 4.5 final CROSS-VERIFICATION SUMMARY ================
+cat("================ R 4.5 1.0 CROSS-VERIFICATION SUMMARY ================
 ")
 for (nm in names(deltas)) cat(sprintf("  %-26s : %.2e
 ", nm, deltas[[nm]]))

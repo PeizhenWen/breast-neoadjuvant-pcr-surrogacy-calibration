@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Article 38 (B17) — Stage 1 Full Reproducible Statistical Engine
+Neoadjuvant Breast Cancer Surrogacy Study (cohort) — Stage 1 Full Reproducible Statistical Engine
 Subtype-Stratified Trial-Level Surrogacy Calibration of pCR and RCB for EFS and OS,
 Adjuvant-Rescue Attenuation, and Registry Outcome Switching Across Neoadjuvant Breast Cancer RCTs (2005-2026)
 
@@ -26,7 +26,7 @@ import statsmodels.api as sm
 import statsmodels.formula.api as smf
 from lifelines import KaplanMeierFitter
 
-BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE = "."
 RAW = os.path.join(BASE, "_WORK", "01_raw_data")
 RES = os.path.join(BASE, "_WORK", "03_results")
 VER = os.path.join(BASE, "_WORK", "06_verification")
@@ -1659,7 +1659,7 @@ def main():
     surr_res = run_surrogacy_and_regulatory(df_led)
 
     master = {
-        "article_id": "Article 38 (B17)",
+        "article_id": "Neoadjuvant Breast Cancer Surrogacy Study (cohort)",
         "generated_utc": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
         "ctgov_census": census_res,
         **surr_res,
@@ -1674,7 +1674,7 @@ def main():
     p_efs = master_clean["primary_calibration"]["overall_pcr_to_efs"]
     p_os = master_clean["primary_calibration"]["overall_pcr_to_os"]
     e_os = master_clean["primary_calibration"]["overall_efs_to_os"]
-    print("\n================ ARTICLE 38 (B17) EXECUTIVE RESULTS ================")
+    print("\n================ ARTICLE 38 (cohort) EXECUTIVE RESULTS ================")
     print(f"CT.gov v2 Census: N={census_res['total_trials']} RCTs, total enroll={census_res['total_enrollment_sum']:,}, RCB={census_res['n_rcb_any']} ({census_res['pct_rcb_any']:.1f}%), FDA pCR={census_res['pcr_definition_counts'].get('ypT0/is_ypN0_FDA',0)} ({census_res['pcr_definition_pcts'].get('ypT0/is_ypN0_FDA',0):.1f}%), Ambiguous pCR={census_res['pcr_definition_counts'].get('Unspecified_Ambiguous',0)} ({census_res['pcr_definition_pcts'].get('Unspecified_Ambiguous',0):.1f}%)")
     ri = census_res["registry_integrity"]
     print(f"Registry Integrity: Retro>21d={ri['n_retrospective_reg_gt21d']}/{ri['n_evaluable_reg_timing']} ({ri['pct_retrospective_reg_gt21d']:.1f}%), Results No Stat={ri['n_results_missing_prim_stat_test']}/{ri['n_posted_results']} ({ri['pct_results_missing_prim_stat_test']:.1f}%), Reg-vs-PubMed Def Discord={ri['n_reg_vs_pubmed_def_discordant']}/{ri['n_reg_vs_pubmed_both_defined']} ({ri['pct_reg_vs_pubmed_def_discordant'] or 0:.1f}%), Completed PubLinked={ri['n_completed_pubmed_linked']}/{ri['n_completed_eligible_pre2025']} ({ri['pct_completed_pubmed_linked']:.1f}%), Completed Unreported={ri['n_completed_unreported_neither']}/{ri['n_completed_eligible_pre2025']} ({ri['pct_completed_unreported_neither']:.1f}%)")
